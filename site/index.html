@@ -79,23 +79,35 @@
     </section>
 
     <section id="cocomo">
-      <h2>COCOMO II.2000 Post-Architecture Report</h2>
-      <div class="cocomo-grid">
+      <h2>COCOMO II.2000 &amp; COCOMO 81 Report (USD)</h2>
+      <div class="cocomo-grid" style="margin-bottom: 0.95rem;">
         <div class="card">
-          <h3>Effort &amp; Schedule</h3>
+          <h3>Codebase &amp; Rate</h3>
           <ul>
             <li><strong>Measured SLOC:</strong> 3,385 (3.3850 KSLOC)</li>
-            <li><strong>Scale Exponent (E):</strong> 1.0997</li>
-            <li><strong>Nominal Effort (PM):</strong> 11.24 Person-Months</li>
-            <li><strong>Nominal Schedule (TDEV):</strong> 7.92 Months</li>
+            <li><strong>Loaded Rate:</strong> $11,257.20 / PM (152 hrs / PM)</li>
+            <li><strong>Nominal Cost:</strong> $126,512 USD (11.24 PM)</li>
+            <li><strong>AI-Tools Cost:</strong> $21,990 USD (1.95 PM)</li>
           </ul>
         </div>
         <div class="card">
           <h3>Flash Utilization</h3>
-          <p><code>31,296 / 1,048,576</code> bytes (<code>2.98%</code> of 1 MB internal flash)</p>
+          <p><code>31,296 / 1,048,576</code> bytes (<code>2.98%</code> of internal flash)</p>
           <div class="flash-track"><div class="flash-fill" style="width: 2.98%;"></div></div>
           <p>Static AArch64 <code>EXEC</code> ELF entering at <code>0x40000000</code>.</p>
         </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model</th><th>Effort (PM)</th><th>Hours (@152h)</th><th>Schedule (mo)</th><th>Est. Cost (USD)</th></tr></thead>
+          <tbody>
+            <tr><td>Basic COCOMO 81 — Organic</td><td>8.63</td><td>1,312.5</td><td>5.67</td><td><strong>$97,203</strong></td></tr>
+            <tr><td>Basic COCOMO 81 — Semi-Detached</td><td>11.76</td><td>1,786.8</td><td>5.92</td><td><strong>$132,330</strong></td></tr>
+            <tr><td>COCOMO II.2000 — Nominal</td><td>11.24</td><td>1,708.2</td><td>7.92</td><td><strong>$126,512</strong></td></tr>
+            <tr><td>COCOMO II.2000 — Classical Calibrated</td><td>4.77</td><td>724.3</td><td>5.89</td><td><strong>$53,641</strong></td></tr>
+            <tr><td>COCOMO II.2000 — AI-Tools Calibrated</td><td>1.95</td><td>296.9</td><td>4.46</td><td><strong>$21,990</strong></td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
   </main>
