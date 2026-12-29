@@ -7,45 +7,101 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#overview"><span class="brand-dot"></span>Samsung N500 OS</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#servers">Servers</a>
+        <a href="#cocomo">COCOMO</a>
+        <a href="https://github.com/Mr-Kumar-Abhishek/samsung-n500">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
   <main class="wrap">
-    <h1>Samsung N500 Bare-Metal Capability Micro-Kernel OS</h1>
-    <p>Freestanding, zero-dependency <code>#![no_std]</code> <code>#![no_main]</code> micro-kernel OS modeled strictly on the <strong>2002 Samsung N500</strong> (<a href="https://github.com/Mr-Kumar-Abhishek/samsung-n500">GitHub Repository</a>).</p>
+    <section id="overview" class="hero">
+      <span class="eyebrow">2002 Samsung N500 · #![no_std] #![no_main]</span>
+      <h1>Samsung N500 Bare-Metal Capability Micro-Kernel OS</h1>
+      <p class="lead">
+        Freestanding, zero-dependency Rust capability micro-kernel operating system modeled strictly on the
+        <strong>2002 Samsung N500</strong> specifications.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Mr-Kumar-Abhishek/samsung-n500">View Source</a>
+        <a class="btn" href="#cocomo">COCOMO II.2000 Report</a>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-val">31,296 B</div><div class="kpi-lbl">2.98% of 1 MB Flash</div></div>
+        <div class="kpi-card"><div class="kpi-val">15 / 15</div><div class="kpi-lbl">Passing Unit Tests</div></div>
+        <div class="kpi-card"><div class="kpi-val">5 Servers</div><div class="kpi-lbl">CapSet + FIFO IPC</div></div>
+        <div class="kpi-card"><div class="kpi-val">3,385 SLOC</div><div class="kpi-lbl">3.3850 KSLOC</div></div>
+      </div>
+    </section>
 
-    <div class="card">
-      <h2>Hardware &amp; Micro-Kernel Specs</h2>
-      <ul>
-        <li><strong>Architecture:</strong> 4-crate capability micro-kernel (<code>n500-arch</code>, <code>n500-drivers</code>, <code>n500-kernel</code>, <code>n500-os</code>)</li>
-        <li><strong>Display &amp; LED:</strong> 128×64 monochrome graphic LCD, blue backlight, 5-color LED, analog &amp; digital clock, dynamic font size</li>
-        <li><strong>Radio &amp; Storage:</strong> Dual-band GSM 900/1800 + CSD WAP (no GPRS/EDGE), 1 MB NOR flash / 128 KB SRAM, 100 contacts + speed dial, 10/10/10 call logs, 30 SMS + Picture Messaging</li>
-        <li><strong>Apps &amp; Games:</strong> T9 predictive text, WAP 1.1, Organizer + Alarm, Space Dodger &amp; Mole Whack (auto-pause/resume on incoming call), monophonic + vibration</li>
-        <li><strong>Battery &amp; Casings:</strong> Removable Li-Ion (120h standby / 3h 30m talk) · Silver, Black, Dark Gray, Sky Blue</li>
-        <li><strong>Firmware Footprint:</strong> <code>31,296 / 1,048,576</code> bytes (<code>2.98%</code> of 1 MB flash) · <strong>15 passing unit tests</strong></li>
-      </ul>
-    </div>
+    <section>
+      <h2>Hardware &amp; Specification Fidelity</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Display &amp; LED:</strong> 128×64 monochrome graphic LCD, blue backlight, 5-color LED, analog &amp; digital clock, dynamic font size</li>
+          <li><strong>Radio &amp; Storage:</strong> Dual-band GSM 900/1800 + CSD WAP (no GPRS/EDGE), 1 MB NOR flash / 128 KB SRAM, 100 contacts + speed dial, 10/10/10 call logs, 30 SMS + Picture Messaging</li>
+          <li><strong>Apps &amp; Games:</strong> T9 predictive text, WAP 1.1, Organizer + Alarm, Space Dodger &amp; Mole Whack (auto-pause/resume on incoming call), monophonic + vibration</li>
+          <li><strong>Battery &amp; Casings:</strong> Removable Li-Ion (120h standby / 3h 30m talk) · Silver, Black, Dark Gray, Sky Blue</li>
+        </ul>
+      </div>
+    </section>
 
-    <div class="card">
+    <section id="architecture">
+      <h2>4-Crate Capability Micro-Kernel</h2>
+      <div class="arch-grid">
+        <div class="card"><h3>n500-arch</h3><p><code>_start</code> boot asm, <code>VBAR_EL1</code> &amp; ARMv4T vectors, volatile MMIO, <code>-nostdlib</code> intrinsics.</p></div>
+        <div class="card"><h3>n500-drivers</h3><p>128×64 <code>MonoFramebuffer</code>, 5-color LED, 20-key matrix, 1 MB flash, GSM 900/1800, audio+vibra.</p></div>
+        <div class="card"><h3>n500-kernel</h3><p><code>CapSet</code>, <code>IpcEndpoint&lt;16&gt;</code>, <code>IrqRing&lt;16&gt;</code>, 128 KB <code>SramBudget</code>, RTC/Alarm, <code>N500Fs</code>.</p></div>
+        <div class="card"><h3>n500-os</h3><p><code>kernel_main() -&gt; !</code>, 5 isolated servers, T9, WAP 1.1, Space Dodger &amp; Mole Whack.</p></div>
+      </div>
+    </section>
+
+    <section id="servers">
       <h2>Isolated User-Space Servers</h2>
-      <table>
-        <thead><tr><th>Task ID</th><th>Server</th><th>Capabilities</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td><code>display_128x64</code></td><td><code>DISPLAY | KEYPAD</code></td></tr>
-          <tr><td>2</td><td><code>telephony_gsm</code></td><td><code>MODEM | AUDIO | FS</code></td></tr>
-          <tr><td>3</td><td><code>sms_wap_csd</code></td><td><code>MODEM | FS</code></td></tr>
-          <tr><td>4</td><td><code>organizer_games</code></td><td><code>DISPLAY | AUDIO | FS</code></td></tr>
-          <tr><td>5</td><td><code>pmu_n500fs</code></td><td><code>PMU | FLASH | SERIAL | FS</code></td></tr>
-        </tbody>
-      </table>
-    </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Task ID</th><th>Server</th><th>Capabilities</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><code>display_128x64</code></td><td><code>DISPLAY | KEYPAD</code></td></tr>
+            <tr><td>2</td><td><code>telephony_gsm</code></td><td><code>MODEM | AUDIO | FS</code></td></tr>
+            <tr><td>3</td><td><code>sms_wap_csd</code></td><td><code>MODEM | FS</code></td></tr>
+            <tr><td>4</td><td><code>organizer_games</code></td><td><code>DISPLAY | AUDIO | FS</code></td></tr>
+            <tr><td>5</td><td><code>pmu_n500fs</code></td><td><code>PMU | FLASH | SERIAL | FS</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-    <div id="cocomo" class="card">
+    <section id="cocomo">
       <h2>COCOMO II.2000 Post-Architecture Report</h2>
-      <ul>
-        <li><strong>Measured SLOC:</strong> 3,385 (3.3850 KSLOC)</li>
-        <li><strong>Scale Exponent (E):</strong> 1.0997</li>
-        <li><strong>Nominal Effort (PM):</strong> 11.24 Person-Months</li>
-        <li><strong>Nominal Schedule (TDEV):</strong> 7.92 Months</li>
-      </ul>
-    </div>
+      <div class="cocomo-grid">
+        <div class="card">
+          <h3>Effort &amp; Schedule</h3>
+          <ul>
+            <li><strong>Measured SLOC:</strong> 3,385 (3.3850 KSLOC)</li>
+            <li><strong>Scale Exponent (E):</strong> 1.0997</li>
+            <li><strong>Nominal Effort (PM):</strong> 11.24 Person-Months</li>
+            <li><strong>Nominal Schedule (TDEV):</strong> 7.92 Months</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Flash Utilization</h3>
+          <p><code>31,296 / 1,048,576</code> bytes (<code>2.98%</code> of 1 MB internal flash)</p>
+          <div class="flash-track"><div class="flash-fill" style="width: 2.98%;"></div></div>
+          <p>Static AArch64 <code>EXEC</code> ELF entering at <code>0x40000000</code>.</p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="wrap footer">
+    Licensed under GPL-2.0-only · <a href="https://mr-kumar-abhishek.github.io/">Mr-Kumar-Abhishek</a>
+  </footer>
 </body>
 </html>
