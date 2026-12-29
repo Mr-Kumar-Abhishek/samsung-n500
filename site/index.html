@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="HandheldFriendly" content="true" />
+  <meta name="MobileOptimized" content="width" />
+  <link rel="alternate" type="text/vnd.wap.wml" href="index.wml" title="WAP 1.1 WML Deck" />
   <title>Samsung N500 — Bare-Metal Capability Micro-Kernel Rust OS</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -68,11 +71,11 @@
         <table>
           <thead><tr><th>Task ID</th><th>Server</th><th>Capabilities</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td><code>display_128x64</code></td><td><code>DISPLAY | KEYPAD</code></td></tr>
-            <tr><td>2</td><td><code>telephony_gsm</code></td><td><code>MODEM | AUDIO | FS</code></td></tr>
-            <tr><td>3</td><td><code>sms_wap_csd</code></td><td><code>MODEM | FS</code></td></tr>
-            <tr><td>4</td><td><code>organizer_games</code></td><td><code>DISPLAY | AUDIO | FS</code></td></tr>
-            <tr><td>5</td><td><code>pmu_n500fs</code></td><td><code>PMU | FLASH | SERIAL | FS</code></td></tr>
+            <tr><td data-label="Task ID">1</td><td data-label="Server"><code>display_128x64</code></td><td data-label="Capabilities"><code>DISPLAY | KEYPAD</code></td></tr>
+            <tr><td data-label="Task ID">2</td><td data-label="Server"><code>telephony_gsm</code></td><td data-label="Capabilities"><code>MODEM | AUDIO | FS</code></td></tr>
+            <tr><td data-label="Task ID">3</td><td data-label="Server"><code>sms_wap_csd</code></td><td data-label="Capabilities"><code>MODEM | FS</code></td></tr>
+            <tr><td data-label="Task ID">4</td><td data-label="Server"><code>organizer_games</code></td><td data-label="Capabilities"><code>DISPLAY | AUDIO | FS</code></td></tr>
+            <tr><td data-label="Task ID">5</td><td data-label="Server"><code>pmu_n500fs</code></td><td data-label="Capabilities"><code>PMU | FLASH | SERIAL | FS</code></td></tr>
           </tbody>
         </table>
       </div>
@@ -87,7 +90,7 @@
             <li><strong>Measured SLOC:</strong> 3,385 (3.3850 KSLOC)</li>
             <li><strong>Loaded Rate:</strong> $11,257.20 / PM (152 hrs / PM)</li>
             <li><strong>Nominal Cost:</strong> $126,512 USD (11.24 PM)</li>
-            <li><strong>AI-Tools Cost:</strong> $21,990 USD (1.95 PM)</li>
+            <li><strong>Classical Cost:</strong> $53,641 USD (4.77 PM)</li>
           </ul>
         </div>
         <div class="card">
@@ -101,11 +104,10 @@
         <table>
           <thead><tr><th>Model</th><th>Effort (PM)</th><th>Hours (@152h)</th><th>Schedule (mo)</th><th>Est. Cost (USD)</th></tr></thead>
           <tbody>
-            <tr><td>Basic COCOMO 81 — Organic</td><td>8.63</td><td>1,312.5</td><td>5.67</td><td><strong>$97,203</strong></td></tr>
-            <tr><td>Basic COCOMO 81 — Semi-Detached</td><td>11.76</td><td>1,786.8</td><td>5.92</td><td><strong>$132,330</strong></td></tr>
-            <tr><td>COCOMO II.2000 — Nominal</td><td>11.24</td><td>1,708.2</td><td>7.92</td><td><strong>$126,512</strong></td></tr>
-            <tr><td>COCOMO II.2000 — Classical Calibrated</td><td>4.77</td><td>724.3</td><td>5.89</td><td><strong>$53,641</strong></td></tr>
-            <tr><td>COCOMO II.2000 — AI-Tools Calibrated</td><td>1.95</td><td>296.9</td><td>4.46</td><td><strong>$21,990</strong></td></tr>
+            <tr><td data-label="Model">Basic COCOMO 81 — Organic</td><td data-label="Effort (PM)">8.63</td><td data-label="Hours (@152h)">1,312.5</td><td data-label="Schedule (mo)">5.67</td><td data-label="Est. Cost (USD)"><strong>$97,203</strong></td></tr>
+            <tr><td data-label="Model">Basic COCOMO 81 — Semi-Detached</td><td data-label="Effort (PM)">11.76</td><td data-label="Hours (@152h)">1,786.8</td><td data-label="Schedule (mo)">5.92</td><td data-label="Est. Cost (USD)"><strong>$132,330</strong></td></tr>
+            <tr><td data-label="Model">COCOMO II.2000 — Nominal</td><td data-label="Effort (PM)">11.24</td><td data-label="Hours (@152h)">1,708.2</td><td data-label="Schedule (mo)">7.92</td><td data-label="Est. Cost (USD)"><strong>$126,512</strong></td></tr>
+            <tr><td data-label="Model">COCOMO II.2000 — Classical Calibrated</td><td data-label="Effort (PM)">4.77</td><td data-label="Hours (@152h)">724.3</td><td data-label="Schedule (mo)">5.89</td><td data-label="Est. Cost (USD)"><strong>$53,641</strong></td></tr>
           </tbody>
         </table>
       </div>

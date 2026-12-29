@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!DOCTYPE wml PUBLIC "-//WAPFORUM//DTD WML 1.1//EN" "http://www.wapforum.org/DTD/wml_1.1.xml">
+<wml>
+  <card id="main" title="Samsung N500 OS">
+    <p>
+      <b>Samsung N500 Rust OS</b><br/>
+      4-Crate Micro-Kernel<br/>
+      Flash: 31,296/1,048,576 B (2.98%)<br/>
+      SLOC: 3,385<br/>
+      <a href="#cocomo">COCOMO USD</a><br/>
+      <a href="index.html">HTML View</a>
+    </p>
+  </card>
+  <card id="cocomo" title="COCOMO USD">
+    <p>
+      <b>Samsung N500 Cost (USD)</b><br/>
+      Nominal: $126,512 (11.24 PM)<br/>
+      Classical: $53,641 (4.77 PM)<br/>
+      Organic: $97,203 (8.63 PM)<br/>
+      <a href="#main">Back</a>
+    </p>
+  </card>
+</wml>
