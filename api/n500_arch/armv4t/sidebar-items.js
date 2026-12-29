@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["SAMSUNG_N500_INFO"],"fn":["disable_irqs","enable_irqs","wait_for_interrupt"],"struct":["SamsungN500PlatformInfo"]};

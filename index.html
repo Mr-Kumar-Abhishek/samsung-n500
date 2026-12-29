@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samsung N500 — Bare-Metal &amp; WASM Rust OS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="phone-col">
+      <div class="antenna"></div>
+      <div id="handset" class="handset casing-silver">
+        <div class="brand-row">
+          <span class="earpiece"></span>
+          <span class="brand">SAMSUNG</span>
+          <span id="status-led" class="led led-blue" title="5-Color Status LED"></span>
+        </div>
+
+        <canvas id="lcd" width="264" height="136" class="lcd-canvas"></canvas>
+
+        <div class="nav-cluster">
+          <button class="key soft" data-key="12">Soft L</button>
+          <div class="up-down">
+            <button class="key nav" data-key="14">▲</button>
+            <button class="key nav" data-key="15">▼</button>
+          </div>
+          <button class="key soft" data-key="13">Soft R</button>
+        </div>
+
+        <div class="call-row">
+          <button class="key call" data-key="16">Call</button>
+          <button class="key wap" data-key="18">WAP</button>
+          <button class="key clear" data-key="19">C</button>
+          <button class="key end" data-key="17">End</button>
+        </div>
+
+        <div class="numpad">
+          <button class="key num" data-key="1">1 <span>.,?!</span></button>
+          <button class="key num" data-key="2">2 <span>ABC</span></button>
+          <button class="key num" data-key="3">3 <span>DEF</span></button>
+          <button class="key num" data-key="4">4 <span>GHI</span></button>
+          <button class="key num" data-key="5">5 <span>JKL</span></button>
+          <button class="key num" data-key="6">6 <span>MNO</span></button>
+          <button class="key num" data-key="7">7 <span>PQRS</span></button>
+          <button class="key num" data-key="8">8 <span>TUV</span></button>
+          <button class="key num" data-key="9">9 <span>WXYZ</span></button>
+          <button class="key num" data-key="10">* <span>T9</span></button>
+          <button class="key num" data-key="0">0 <span>_</span></button>
+          <button class="key num" data-key="11"># <span>Lock</span></button>
+        </div>
+      </div>
+
+      <div class="casing-picker">
+        <span>Casing:</span>
+        <button class="swatch active" data-casing="silver">Silver</button>
+        <button class="swatch" data-casing="black">Black</button>
+        <button class="swatch" data-casing="darkgray">Dark Gray</button>
+        <button class="swatch" data-casing="skyblue">Sky Blue</button>
+      </div>
+    </section>
+
+    <section class="info-col">
+      <h1>Samsung N500 Rust OS</h1>
+      <p id="status" class="status">Booting WASM #![no_std] OS...</p>
+      <p class="subtitle">
+        Freestanding <code>#![no_std]</code> Rust OS &amp; WASM emulator modeled strictly on the
+        <strong>2002 Samsung N500</strong> GSMArena specification.
+      </p>
+
+      <div class="spec-card">
+        <h2>Hardware &amp; Firmware Fidelity</h2>
+        <ul>
+          <li><strong>Network:</strong> Dual-band 2G GSM 900 / 1800, Mini-SIM, CSD WAP (No GPRS/EDGE)</li>
+          <li><strong>Display:</strong> 128×64 monochrome graphic LCD, blue backlight, 5-color LED, analog &amp; digital clock, dynamic font size</li>
+          <li><strong>Quotas:</strong> 100 Phonebook + Speed Dial · 10 Dialed / 10 Received / 10 Missed · 30 SMS + Picture Messaging + Templates</li>
+          <li><strong>Apps &amp; Games:</strong> T9 predictive text, WAP 1.1, Organizer + Alarm, Space Dodger &amp; Mole Whack, Monophonic + Vibration</li>
+          <li><strong>Battery:</strong> Removable Li-Ion (120h standby / 3h 30m talk)</li>
+        </ul>
+      </div>
+
+      <div class="spec-card">
+        <h2>Keyboard Shortcuts</h2>
+        <p><code>Q</code> Soft L · <code>E</code> Soft R · <code>W/S</code> Up/Down (toggles Analog/Digital clock on Standby) · <code>C</code> Call · <code>X</code> End · <code>I</code> WAP · <code>B</code> Clear · <code>0-9</code> · <code>*</code> · <code>#</code> (<code>L</code> long-press lock)</p>
+      </div>
+
+      <nav class="links">
+        <a href="cocomo.html">COCOMO II.2000 Report</a>
+        <a href="api/n500_os/index.html">Rust API Docs</a>
+      </nav>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

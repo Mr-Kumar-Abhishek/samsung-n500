@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["MAX_CONTACTS","MAX_DIALED","MAX_MISSED","MAX_RECEIVED","MAX_SMS","PICTURES","TEMPLATES"],"enum":["CasingColor"],"struct":["CallRecord","Contact","N500Fs","SmsMessage"]};

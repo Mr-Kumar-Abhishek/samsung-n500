@@ -1,0 +1,2 @@
+createSrcSidebar('[["n500_arch",["",[],["aarch64.rs","armv4t.rs","intrinsics.rs","lib.rs","mmio.rs"]]],["n500_drivers",["",[],["audio.rs","flash.rs","gsm.rs","keypad.rs","lcd.rs","lib.rs","pmu.rs","serial.rs"]]],["n500_kernel",["",[],["irq.rs","lib.rs","mem.rs","n500fs.rs","task.rs","timer.rs"]]],["n500_os",["",[],["at.rs","games.rs","lib.rs","t9.rs","ui.rs"]]],["n500_sim",["",[],["main.rs"]]],["n500_wasm",["",[],["lib.rs"]]]]');
+//{"start":19,"fragment_lengths":[83,109,86,66,33,33]}

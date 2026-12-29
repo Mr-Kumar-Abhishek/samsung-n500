@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["LI_ION_MAH","STANDBY_HOURS","TALK_MINUTES"],"struct":["BatteryState","PmuDriver"]};

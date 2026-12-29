@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["n500_backlight","n500_color","n500_fb_len","n500_fb_ptr","n500_init","n500_key","n500_led","n500_tick"]};
