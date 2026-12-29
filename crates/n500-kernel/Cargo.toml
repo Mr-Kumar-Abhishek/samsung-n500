@@ -1,0 +1,14 @@
+[package]
+name = "n500-kernel"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-only"
+description = "Freestanding microkernel, scheduler, RTC/alarm timer, and N500Fs flash store for Samsung N500"
+
+[lib]
+name = "n500_kernel"
+path = "src/lib.rs"
+
+[dependencies]
+n500-arch = { path = "../n500-arch" }
+n500-drivers = { path = "../n500-drivers" }

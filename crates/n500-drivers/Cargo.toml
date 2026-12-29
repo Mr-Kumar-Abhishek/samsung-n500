@@ -1,0 +1,13 @@
+[package]
+name = "n500-drivers"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-only"
+description = "Hardware drivers for the Samsung N500 (128x64 monochrome LCD, 5-color LED, GSM 900/1800, 1MB flash, Li-Ion PMU)"
+
+[lib]
+name = "n500_drivers"
+path = "src/lib.rs"
+
+[dependencies]
+n500-arch = { path = "../n500-arch" }

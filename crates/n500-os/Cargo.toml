@@ -1,0 +1,20 @@
+[package]
+name = "n500-os"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-only"
+description = "Freestanding #![no_std] #![no_main] operating system firmware for the 2002 Samsung N500"
+
+[lib]
+name = "n500_os"
+path = "src/lib.rs"
+
+[[bin]]
+name = "n500-os"
+path = "src/main.rs"
+test = false
+
+[dependencies]
+n500-arch = { path = "../n500-arch" }
+n500-drivers = { path = "../n500-drivers" }
+n500-kernel = { path = "../n500-kernel" }

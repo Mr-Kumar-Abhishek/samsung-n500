@@ -1,0 +1,17 @@
+[workspace]
+members = [
+    "crates/n500-arch",
+    "crates/n500-drivers",
+    "crates/n500-kernel",
+    "crates/n500-os",
+    "crates/n500-sim",
+    "crates/n500-wasm",
+]
+resolver = "2"
+
+[profile.release]
+panic = "abort"
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = false

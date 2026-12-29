@@ -1,0 +1,11 @@
+[package]
+name = "n500-sim"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-only"
+description = "Interactive 128x64 terminal LCD simulator for the Samsung N500 Rust OS"
+
+[dependencies]
+n500-drivers = { path = "../n500-drivers" }
+n500-kernel = { path = "../n500-kernel" }
+n500-os = { path = "../n500-os" }
