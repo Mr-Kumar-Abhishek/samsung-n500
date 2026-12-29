@@ -4,8 +4,6 @@ members = [
     "crates/n500-drivers",
     "crates/n500-kernel",
     "crates/n500-os",
-    "crates/n500-sim",
-    "crates/n500-wasm",
 ]
 resolver = "2"
 

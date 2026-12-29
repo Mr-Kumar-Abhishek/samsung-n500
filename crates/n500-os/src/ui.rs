@@ -3,7 +3,6 @@ use n500_drivers::gsm::{CallState, GsmBand, GsmModem};
 use n500_drivers::keypad::{Key, KeyEvent};
 use n500_drivers::lcd::{FontScale, LedColor, MonoFramebuffer, LCD_WIDTH};
 use n500_drivers::pmu::BatteryState;
-use n500_kernel::irq::{EventQueue, KernelEvent};
 use n500_kernel::n500fs::{
     CasingColor, N500Fs, MAX_CONTACTS, MAX_DIALED, MAX_MISSED, MAX_RECEIVED, MAX_SMS, PICTURES,
     TEMPLATES,
@@ -60,7 +59,6 @@ pub struct N500Os {
     pub modem: GsmModem,
     pub audio: MonoAudio,
     pub battery: BatteryState,
-    pub events: EventQueue<32>,
     pub timer: SysTimer,
     pub fs: N500Fs,
     pub at: AtParser,
@@ -84,7 +82,6 @@ impl N500Os {
             modem: GsmModem::new(),
             audio: MonoAudio::new(),
             battery: BatteryState::new(),
-            events: EventQueue::new(),
             timer: SysTimer::new(),
             fs: N500Fs::new(),
             at: AtParser::new(),
@@ -112,33 +109,6 @@ impl N500Os {
         self.audio.silent = self.fs.silent;
         self.fb.led = self.fs.led_color;
         self.render();
-    }
-
-    pub fn dispatch_event(&mut self, ev: KernelEvent) {
-        match ev {
-            KernelEvent::Key(ke) => self.handle_key(ke),
-            KernelEvent::Tick(ms) => self.handle_tick(ms),
-            KernelEvent::IncomingCall(num, len) => {
-                let n = (len as usize).min(16);
-                self.modem.active_number[..n].copy_from_slice(&num[..n]);
-                self.modem.active_num_len = n as u8;
-                self.modem.call_state = CallState::Ringing;
-                self.timer.wake_backlight();
-                self.audio.play_ringtone(self.fs.ringtone_idx);
-                self.screen = Screen::IncomingCall;
-            }
-            KernelEvent::IncomingSms => {
-                let _ = self.fs.store_sms(b"NETWORK", b"N500 SMS", 2, true, false);
-                self.timer.wake_backlight();
-            }
-            KernelEvent::AlarmTriggered => {
-                self.audio.play_ringtone(self.fs.ringtone_idx);
-                self.screen = Screen::AlarmRinging;
-            }
-            KernelEvent::BatteryLow => {
-                self.audio.beep_key();
-            }
-        }
     }
 
     pub fn handle_tick(&mut self, ms: u32) {

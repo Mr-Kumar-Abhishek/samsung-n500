@@ -6,66 +6,61 @@ use core::panic::PanicInfo;
 use n500_arch::Arch;
 use n500_drivers::audio::MonoAudio;
 use n500_drivers::flash::NorFlashMmio;
-use n500_drivers::gsm::{GsmBand, GsmModem};
+use n500_drivers::gsm::GsmBand;
 use n500_drivers::keypad::KeypadMatrix;
 use n500_drivers::lcd::LcdController;
 use n500_drivers::pmu::PmuDriver;
 use n500_drivers::serial::ServiceUart;
-use n500_kernel::irq::KernelEvent;
-use n500_os::N500Os;
+use n500_os::N500System;
 
-static mut KERNEL_OS: N500Os = N500Os::new();
+static mut SYS: N500System = N500System::new();
 
 #[no_mangle]
 pub extern "C" fn kernel_main() -> ! {
     let lcd = LcdController::new();
     let mut keypad = KeypadMatrix::new();
     let flash = NorFlashMmio::new();
-    let mut modem = GsmModem::new();
     let uart = ServiceUart::new();
     let pmu = PmuDriver::new();
+
+    let sys = unsafe { &mut *core::ptr::addr_of_mut!(SYS) };
 
     unsafe {
         lcd.init();
         keypad.init();
-        modem.init(GsmBand::Gsm900);
-        let _ = modem.read_sim_hardware();
+        sys.os.modem.init(GsmBand::Gsm900);
+        let _ = sys.os.modem.read_sim_hardware();
     }
 
-    let os = unsafe { &mut *core::ptr::addr_of_mut!(KERNEL_OS) };
-    let _ = os.fs.load_from_flash(&flash);
-    os.boot();
+    let _ = sys.os.fs.load_from_flash(&flash);
+    sys.boot();
 
     unsafe {
-        lcd.flush(&os.fb);
+        lcd.flush(&sys.os.fb);
     }
 
     loop {
         if let Some(ke) = unsafe { keypad.poll() } {
-            let _ = os.events.push(KernelEvent::Key(ke));
+            let _ = sys.send_key_from_server(sys.ui_caps, ke);
         }
 
         if let Some(byte) = unsafe { uart.read_byte() } {
-            if let Some(resp) = os.at.feed_byte(byte, &os.modem, &os.battery) {
+            if let Some(resp) = sys.os.at.feed_byte(byte, &sys.os.modem, &sys.os.battery) {
                 unsafe { uart.write_bytes(resp.as_bytes()) };
             }
         }
 
         unsafe {
-            os.battery.charging = pmu.is_charging();
+            sys.os.battery.charging = pmu.is_charging();
         }
 
-        let _ = os.events.push(KernelEvent::Tick(10));
-        while let Some(ev) = os.events.pop() {
-            os.dispatch_event(ev);
-        }
+        sys.tick(10);
 
-        os.render();
         unsafe {
-            lcd.set_backlight(os.timer.backlight_on);
-            lcd.set_led(os.fb.led);
-            lcd.flush(&os.fb);
-            MonoAudio::flush_to_hardware(&os.audio);
+            lcd.set_backlight(sys.os.timer.backlight_on);
+            lcd.set_led(sys.os.fb.led);
+            lcd.flush(&sys.os.fb);
+            MonoAudio::flush_to_hardware(&sys.os.audio);
         }
 
         Arch::halt_wait_irq();

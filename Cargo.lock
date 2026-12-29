@@ -29,20 +29,3 @@ dependencies = [
  "n500-drivers",
  "n500-kernel",
 ]
-
-[[package]]
-name = "n500-sim"
-version = "0.1.0"
-dependencies = [
- "n500-drivers",
- "n500-kernel",
- "n500-os",
-]
-
-[[package]]
-name = "n500-wasm"
-version = "0.1.0"
-dependencies = [
- "n500-drivers",
- "n500-os",
-]
